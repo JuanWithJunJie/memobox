@@ -346,6 +346,21 @@ memobox --store .memobox promote <memory-id> \
 
 Before promotion, open the body and confirm that it is verified, portable outside the workspace, understandable without private repository context, and safe. Promotion creates a new global id with provenance containing the absolute project-store path; the two copies do not stay synchronized.
 
+### What `promote` preserves and resets
+
+The table uses the wholly fictional id `memory-123`. Promotion copies only structured content that is verified and portable outside the source workspace:
+
+| Field | Result after promotion |
+| --- | --- |
+| `team`, `last_verified_at`, `valid_until` | Preserved for team ownership, verification time, and review deadline |
+| `project` | Set to the target project, `global` by default, or the value from `--target-project` |
+| `workspace` | Cleared so the project workspace does not leak into global memory |
+| `id`, `status` | A new id is generated and the status is set to `inbox` |
+| Source status | The source is archived only with explicit `--archive-source`, independently of the copied record's status |
+| `traces/<id>.jsonl` | Not copied by default. Use `--with-raw` only when the raw trace is genuinely needed as evidence |
+
+Before promoting, still confirm portability, verification and the absence of sensitive data. Raw traces can contain commands, paths or external events, so leave them out unless the evidence is required.
+
 Curate memory:
 
 ```bash
