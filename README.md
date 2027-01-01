@@ -350,18 +350,18 @@ memobox --store .memobox promote <memory-id> \
 
 ### `promote` 的字段结果
 
-下面以完全虚构的 `memory-123` 为例。提升只复制经过确认且适合离开原 workspace 复用的结构化内容：
+下面以虚构记录 `memory-123` 为例。执行 `promote` 前，请先验证内容，并确认它适合在原工作区之外复用。命令会复制所选记录及其验证信息，不会自动完成这些检查。
 
 | 字段 | 提升后的结果 |
 | --- | --- |
 | `team`、`last_verified_at`、`valid_until` | 保留原值，用于团队归属、验证时间和复核期限 |
 | `project` | 写入目标项目，默认是 `global`，可用 `--target-project` 覆盖 |
-| `workspace` | 清空，避免把项目工作区带入全局记忆 |
+| `workspace` | 清空此字段。`source_refs` 仍保留来源信息 |
 | `id`、`status` | 生成新的 id，状态设为 `inbox` |
 | 原记录状态 | 只有显式添加 `--archive-source` 才归档，是否归档与新记录状态无关 |
 | `traces/<id>.jsonl` | 默认不复制，只有显式添加 `--with-raw` 才携带原始 trace |
 
-提升前仍要确认内容可移植、已验证且不含敏感信息。原始 trace 可能包含命令、路径或外部事件，除非确有证据需要，否则不要复制。
+提升前还要检查记录和来源引用中是否含有敏感信息。原始 trace 可能包含命令、路径或外部事件，除非确有证据需要，否则不要复制。
 
 整理记忆：
 
